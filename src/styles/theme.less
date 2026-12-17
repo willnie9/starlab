@@ -1,0 +1,498 @@
+:root {
+  --bg-canvas: #090b10;
+  --bg-card: rgba(20, 23, 30, 0.82);
+  --bg-surface: #161a22;
+  --bg-elevated: #1c212c;
+  --bg-hover: rgba(255, 255, 255, 0.05);
+  --border-subtle: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.13);
+
+  --text-primary: #edf2f7;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 70% 50% at 25% 0%, rgba(37, 99, 235, 0.09), transparent),
+    radial-gradient(ellipse 50% 40% at 85% 100%, rgba(79, 70, 229, 0.06), transparent),
+    var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* 外层容器 */
+.starlab-page {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  padding: 12px;
+  gap: 12px;
+  overflow: hidden;
+}
+
+/* 左侧边栏卡片 */
+.starlab-sidebar {
+  width: 244px;
+  flex-shrink: 0;
+  height: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 10px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.34);
+}
+
+.starlab-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 6px 18px;
+}
+
+.starlab-brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2563eb 0%, #6366f1 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38);
+}
+
+.starlab-sidebar-group-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 12px 8px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.starlab-nav-row {
+  padding: 7px 10px;
+  margin-bottom: 2px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.starlab-nav-row:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.starlab-nav-row.active {
+  background: rgba(59, 130, 246, 0.12);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.24);
+}
+
+/* 主工作台大卡片 */
+.starlab-main-card {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.34);
+}
+
+.starlab-header {
+  min-height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.starlab-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.starlab-chat-col {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 状态胶囊 */
+.starlab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text-secondary);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.starlab-pill.green {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.25);
+  color: #4ade80;
+}
+
+.starlab-pill.blue {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.28);
+  color: #60a5fa;
+}
+
+.starlab-pill.amber {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.28);
+  color: #fbbf24;
+}
+
+.starlab-pill.red {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.28);
+  color: #f87171;
+}
+
+/* 对话流 */
+.starlab-stream {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 12px 14px;
+}
+
+.starlab-stream-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.starlab-msg-user {
+  align-self: flex-end;
+  max-width: 76%;
+  background: linear-gradient(135deg, #1e293b 0%, #1b2436 100%);
+  border: 1px solid rgba(59, 130, 246, 0.24);
+  color: var(--text-primary);
+  padding: 10px 15px;
+  border-radius: 16px 16px 4px 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.starlab-msg-assistant {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Markdown 排版精修 */
+.starlab-markdown {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--text-primary);
+}
+.starlab-markdown h1,
+.starlab-markdown h2,
+.starlab-markdown h3 {
+  margin: 14px 0 8px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+.starlab-markdown h1 { font-size: 18px; }
+.starlab-markdown h2 { font-size: 15.5px; }
+.starlab-markdown h3 { font-size: 14px; }
+.starlab-markdown p {
+  margin: 0 0 10px;
+}
+.starlab-markdown p:last-child {
+  margin-bottom: 0;
+}
+.starlab-markdown ul,
+.starlab-markdown ol {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+.starlab-markdown li {
+  margin-bottom: 4px;
+}
+.starlab-markdown blockquote {
+  margin: 8px 0;
+  padding: 6px 12px;
+  border-left: 3px solid rgba(59, 130, 246, 0.5);
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 0 6px 6px 0;
+  color: var(--text-secondary);
+}
+.starlab-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 12.5px;
+}
+.starlab-markdown th,
+.starlab-markdown td {
+  border: 1px solid var(--border-subtle);
+  padding: 6px 10px;
+  text-align: left;
+}
+.starlab-markdown th {
+  background: rgba(255, 255, 255, 0.04);
+  font-weight: 600;
+}
+.starlab-markdown pre {
+  background: #0c0f16;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.starlab-markdown code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #e2e8f0;
+}
+.starlab-markdown pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* 折叠过程胶囊精修 */
+.starlab-msg-assistant .ant-collapse > .ant-collapse-item > .ant-collapse-header {
+  padding: 7px 12px !important;
+  align-items: center !important;
+}
+.starlab-msg-assistant .ant-collapse > .ant-collapse-item > .ant-collapse-content > .ant-collapse-content-box {
+  padding: 4px 12px 10px !important;
+}
+
+.starlab-tool-card {
+  background: rgba(15, 18, 25, 0.78);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.starlab-tool-card.pending-approval {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, rgba(15, 18, 25, 0.8) 100%);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.08);
+}
+
+/* 底部悬浮输入框 */
+.starlab-composer-wrap {
+  flex-shrink: 0;
+  padding: 6px 12px 4px;
+}
+
+.starlab-composer-shell {
+  max-width: 760px;
+  margin: 0 auto;
+  background: rgba(24, 28, 37, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 0 5px 5px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.starlab-workspace-bar {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+}
+
+.starlab-workspace-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.starlab-workspace-trigger:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.starlab-composer {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 11px 14px 9px;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.starlab-composer:focus-within {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(59, 130, 246, 0.42);
+}
+
+.starlab-composer .ant-input,
+.starlab-composer textarea.ant-input,
+.starlab-composer .ant-input:focus,
+.starlab-composer .ant-input-focused,
+.starlab-composer textarea:focus,
+.starlab-composer textarea:focus-visible {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.starlab-composer-footer {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 右侧面板 */
+.starlab-right-panel {
+  width: 332px;
+  flex-shrink: 0;
+  height: 100%;
+  min-height: 0;
+  border-left: 1px solid var(--border-subtle);
+  padding-left: 16px;
+  margin-left: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.starlab-right-panel.wide {
+  width: clamp(560px, 46vw, 780px);
+}
+
+.starlab-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.starlab-stat-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.starlab-timeline-step {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-bottom: 8px;
+  transition: border-color 0.15s ease;
+}
+
+.starlab-timeline-step:hover {
+  border-color: var(--border-strong);
+}
+
+.starlab-timeline-step.approval {
+  border-color: rgba(245, 158, 11, 0.42);
+}
+
+.ant-tree {
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+}
+.ant-tree .ant-tree-node-content-wrapper:hover {
+  background: var(--bg-hover) !important;
+}
+.ant-tree .ant-tree-node-selected {
+  background: rgba(59, 130, 246, 0.16) !important;
+}
+
+.starlab-thread-del {
+  font-size: 12px;
+  color: var(--text-muted);
+  opacity: 0;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+.starlab-thread-row:hover .starlab-thread-del {
+  opacity: 1;
+}
+.starlab-thread-del:hover {
+  color: #f87171;
+}
