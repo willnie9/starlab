@@ -16,6 +16,8 @@
 
 ![StarLab AI 工作台预览](./docs/preview.png)
 
+![StarLab AI 文件树与代码编辑](./docs/preview-files.png)
+
 </div>
 
 ---

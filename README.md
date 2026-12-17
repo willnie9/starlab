@@ -16,6 +16,8 @@ Zero database, zero separate backend process — clone, add your API key (or rel
 
 ![StarLab AI Workbench](./docs/preview.png)
 
+![StarLab AI Files & Code](./docs/preview-files.png)
+
 </div>
 
 ---
