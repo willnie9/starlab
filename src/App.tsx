@@ -30,7 +30,7 @@ interface ThreadMeta {
 }
 
 const DEFAULT_THREADS: ThreadMeta[] = [
-  { id: 'starlab-main', title: '新对话 · 工作区探索', createdAt: Date.now() },
+  { id: 'starlab-main', title: I18N[getInitialLang()].defaultThreadTitle, createdAt: Date.now() },
 ];
 
 const SERVER_TOOLS = [
@@ -258,7 +258,7 @@ export const App: React.FC = () => {
     if (remaining.length === 0) {
       const fresh: ThreadMeta = {
         id: `starlab-${Date.now()}`,
-        title: '新对话 · 工作区探索',
+        title: t.defaultThreadTitle,
         createdAt: Date.now(),
       };
       setThreads([fresh]);
@@ -277,6 +277,12 @@ export const App: React.FC = () => {
     setTurnGroups(groups);
   }, []);
 
+  const formatThreadTitle = (title: string) => {
+    if (title === '新对话 · 工作区探索' || title === 'New Thread · Workspace') {
+      return t.defaultThreadTitle;
+    }
+    return title;
+  };
   const activeThread = threads.find((t) => t.id === activeThreadId) || threads[0];
   const allRuns = turnGroups.flatMap((g) => g.runs);
   const completedCount = allRuns.filter((r) => r.state === 'complete' || (r.state === 'input-complete' && r.output !== undefined)).length;
@@ -714,7 +720,7 @@ export const App: React.FC = () => {
                           <MessageOutlined style={{ fontSize: 12, flexShrink: 0 }} />
                         )}
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          {t.title}
+                          {formatThreadTitle(t.title)}
                         </span>
                       </span>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }} onClick={(e) => e.stopPropagation()}>
@@ -753,7 +759,7 @@ export const App: React.FC = () => {
         <ChatPanel
           key={activeThreadId}
           threadId={activeThreadId}
-          threadTitle={activeThread?.title || '新对话 · 工作区探索'}
+          threadTitle={formatThreadTitle(activeThread?.title || t.defaultThreadTitle)}
           activeFile={activeFile}
           selectedText={selectedText}
           sidebarOpen={sidebarOpen}
